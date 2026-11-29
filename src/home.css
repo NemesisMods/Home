@@ -1,0 +1,261 @@
+@import '@fontsource/teko/500.css';
+@import '@fontsource/teko/600.css';
+@import '@fontsource/teko/700.css';
+
+:root {
+  --gold: #c9b84f;
+  --teal: #66c7cb;
+  --teal-deep: #0d555b;
+  --teal-dark: #042e2b;
+  --ink: #000;
+  --font: Teko, "Arial Narrow", Impact, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--ink); }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 52%, rgba(13, 85, 91, 0.35), transparent 70%),
+    var(--ink);
+  color: var(--teal);
+  font-family: var(--font);
+}
+
+a { color: inherit; }
+
+.screen {
+  width: min(1213px, 100% - 32px);
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px 0;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1213 / 534;
+  overflow: hidden;
+  container-type: inline-size;
+  background:
+    linear-gradient(rgba(4, 40, 44, 0.4), rgba(4, 40, 44, 0.4)),
+    var(--teal-deep) url("/city.svg") center / cover;
+  box-shadow: 0 0 0 1px rgba(102, 199, 203, 0.18), 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, transparent 55%, rgba(2, 30, 30, 0.55)),
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px);
+}
+
+
+/* --------------- Banner --------------- */
+
+.banner {
+  --P: calc(100cqh * 53.75 / 254); /* needs to match PITCH in banner.ts */
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 60.47cqw;
+  container-type: size;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9.316cqw) 100%, 0 100%);
+  background: #84ded6;
+  opacity: 0;
+}
+
+.banner.ready { animation: slide-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+
+.slot {
+  --x: calc((var(--i) - 0.5088) * var(--P));
+  position: absolute;
+  inset: 0;
+}
+
+.slot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgba(2, 26, 26, 0.9);
+  clip-path: polygon(calc(var(--x) - 1px) 0, calc(var(--x) + 0.5cqh) 0, calc(var(--x) + 0.5cqh - var(--P)) 100%, calc(var(--x) - var(--P) - 1px) 100%);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(var(--x) 0, calc(var(--x) + var(--P)) 0, var(--x) 100%, calc(var(--x) - var(--P)) 100%);
+  opacity: 0;
+  transition: opacity 1.3s ease-in-out;
+  background: #84ded6;
+}
+
+.face.on { opacity: 1; }
+
+.face img {
+  position: absolute;
+  top: 5%;
+  left: calc(var(--x) + 0.45 * var(--P));
+  height: calc(var(--zoom) * 100%);
+  width: auto;
+  max-width: none;
+  filter: brightness(0.75) saturate(1.1) hue-rotate(-4deg);
+  transform: translate(calc(var(--hx) * -100%), calc(var(--hy) * -100%));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.mist {
+  --tile: 900px;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% + var(--tile));
+  pointer-events: none;
+  background: url("/smoke.svg") 0 0 / var(--tile) 100%;
+  opacity: 0.3;
+  animation: drift 30s linear infinite, breathe 8s ease-in-out infinite;
+}
+
+.mist.slow {
+  --tile: 1400px;
+  opacity: 0.2;
+  animation: drift 46s linear infinite reverse;
+}
+
+
+/* --------------- Menu --------------- */
+
+.panel {
+  position: absolute;
+  inset: 0 0 0 56%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 2%;
+  z-index: 1;
+  opacity: 0;
+  animation: fade 0.9s 0.5s forwards;
+}
+
+h1 {
+  font-size: 8.4cqw;
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: linear-gradient(to bottom, #f1fbfb 0%, #9fd4d6 45%, #3e7f86 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 #021c1c) drop-shadow(0 0 14px rgba(0, 0, 0, 0.55));
+}
+
+.menu {
+  list-style: none;
+  margin-top: 1.6cqw;
+  text-align: left;
+}
+
+.menu a {
+  display: inline-block;
+  font-size: 3cqw;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--teal);
+  text-shadow: 0 2px 0 rgba(2, 30, 30, 0.8);
+  transition: color 0.15s, text-shadow 0.15s;
+}
+
+.menu li:nth-child(2) { transform: translateX(-0.7cqw); }
+.menu li:nth-child(3) { transform: translateX(-1.4cqw); }
+.menu li:nth-child(4) { transform: translateX(-2.1cqw); }
+.menu li:nth-child(5) { transform: translateX(-2.8cqw); }
+.menu li:nth-child(6) { transform: translateX(-3.5cqw); }
+
+.menu:not(:hover, :focus-within) li:first-child a,
+.menu a:hover,
+.menu a:focus-visible {
+  color: var(--gold);
+  text-shadow: 0 2px 0 #1b1a05, 0 0 18px rgba(201, 184, 79, 0.35);
+}
+
+.menu a:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+footer {
+  text-align: center;
+  opacity: 0;
+  animation: fade 0.8s 1s forwards;
+}
+
+footer p {
+  margin-top: 8px;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: rgba(102, 199, 203, 0.55);
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade { to { opacity: 1; } }
+
+@keyframes drift { to { transform: translateX(calc(-1 * var(--tile))); } }
+
+@keyframes breathe {
+  50% { opacity: 0.12; }
+}
+
+@media (max-width: 760px) {
+  .screen { padding: 16px 0; }
+
+  .stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .banner {
+    position: relative;
+    width: 100%;
+    height: 68vw;
+    min-height: 200px;
+    clip-path: none;
+  }
+
+  .panel {
+    position: relative;
+    inset: auto;
+    padding: 28px 16px 36px;
+  }
+
+  h1 { font-size: clamp(4rem, 20vw, 6.5rem); }
+  .menu { margin-top: 0.4em; }
+  .menu a { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner, .banner.ready, .panel, footer { animation: none; opacity: 1; }
+  .face { transition: none; }
+  .mist { animation: none; }
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="152" viewBox="0 0 512 152" preserveAspectRatio="none">
+  <!-- One quadrant of fractal noise, mirrored on both axes so the tile repeats seamlessly. -->
+  <defs>
+    <filter id="smoke" filterUnits="userSpaceOnUse" x="-24" y="-24" width="304" height="200" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.075" numOctaves="4" seed="11" result="noise"/>
+      <feDisplacementMap in="noise" in2="noise" scale="18" xChannelSelector="G" yChannelSelector="B" result="wisp"/>
+      <feComponentTransfer in="wisp" result="t">
+        <feFuncR type="linear" slope="2.1" intercept="-0.68"/>
+      </feComponentTransfer>
+      <feColorMatrix in="t" type="matrix" values="
+        0.263 0 0 0 0.004
+        0.490 0 0 0 0.086
+        0.475 0 0 0 0.102
+        0.604 0 0 0 0.388"/>
+    </filter>
+    <!-- The padded filter region keeps the displacement from sampling empty pixels. -->
+    <clipPath id="quad"><rect width="256" height="76"/></clipPath>
+    <g id="q" clip-path="url(#quad)"><rect x="-24" y="-24" width="304" height="200" filter="url(#smoke)" transform="skewY(6) translate(0 -40)"/></g>
+  </defs>
+  <use xlink:href="#q" href="#q"/>
+  <use xlink:href="#q" href="#q" transform="matrix(-1 0 0 1 512 0)"/>
+  <use xlink:href="#q" href="#q" transform="matrix(1 0 0 -1 0 152)"/>
+  <use xlink:href="#q" href="#q" transform="matrix(-1 0 0 -1 512 152)"/>
+</svg>

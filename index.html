@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <!-- Inline so it applies before the stylesheet loads. If this gets edited, update its hash in public/_headers. -->
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      @view-transition {
+        navigation: auto
+      }
+    }
+
+    html {
+      background: #000
+    }
+  </style>
+  <meta name="description" content="Tools for modding Marvel Nemesis: Rise of the Imperfects.">
+  <title>NemesisMods</title>
+  <link rel="preload" as="font" type="font/woff2"
+    href="/node_modules/@fontsource/teko/files/teko-latin-500-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2"
+    href="/node_modules/@fontsource/teko/files/teko-latin-600-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2"
+    href="/node_modules/@fontsource/teko/files/teko-latin-700-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/src/home.css">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+
+<body>
+  <main class="screen">
+    <section class="stage">
+      <div class="banner" aria-hidden="true"></div>
+      <i class="mist"></i>
+      <i class="mist slow"></i>
+
+      <div class="panel">
+        <h1>Nemesis<br>Mods</h1>
+        <nav aria-label="Main menu">
+          <ul class="menu">
+            <li><a href="/#lab" target="_top">ImperfectLab</a></li>
+            <li><a href="/#arena" target="_top">Arena Lab</a></li>
+            <li><a href="/#builder" target="_top">Lab Builder</a></li>
+            <li><a href="tutorial/">Tutorial</a></li>
+            <li><a href="https://discord.gg/VhcevnY7cV" target="_blank" rel="noopener noreferrer">Discord</a></li>
+            <li><a href="https://github.com/NemesisMods" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <footer>
+      <p>A fan project. Not affiliated with or endorsed by Marvel or Electronic Arts.
+        <br>By <a href="https://esotericengineer.com" target="_blank" rel="noopener noreferrer">EsotericEngineer</a> &
+        sXe_Wolverine
+      </p>
+    </footer>
+  </main>
+</body>
+
+</html>
